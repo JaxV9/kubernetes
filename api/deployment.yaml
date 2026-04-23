@@ -14,18 +14,21 @@ spec:
         app: api
     spec:
       containers:
-      - name: api
-        image: python:3.9-slim
-        command: ["python", "-m", "http.server", "5000"]
-        ports:
-        - containerPort: 5000
-        
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 80
-          initialDelaySeconds: 5
-          periodSeconds: 5
-        resources:
-          requests:
-            cpu: "10"
+        - name: api
+          image: python:3.9-slim
+          command: [ "python", "-m", "http.server", "5000" ]
+          ports:
+            - containerPort: 5000
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "200m"
+          envFrom:
+            - configMapRef:
+                name: api-config

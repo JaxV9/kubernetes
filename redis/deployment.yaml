@@ -14,10 +14,16 @@ spec:
         app: redis
     spec:
       containers:
-      - name: redis
-        image: redis:6
-        ports:
-        - containerPort: 6379
-        volumeMounts:
-        - mountPath: /data
-          name: redis-data
+        - name: redis
+          image: redis:6
+          resources:
+            requests:
+              cpu: "200m"
+          ports:
+            - containerPort: 6379
+          volumeMounts:
+            - mountPath: /data
+              name: redis-data
+      volumes:
+        - name: redis-data
+          emptyDir: {}
